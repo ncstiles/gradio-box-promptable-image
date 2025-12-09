@@ -8190,12 +8190,16 @@ function zd(t, e, n) {
   function _(d, m) {
     n(0, c = c.map((g) => (g.orig_name === d && (g.progress += m), g)));
   }
-  const h = Fd("EventSource_factory");
+  const h = (url) => ({ close: () => {}, onmessage: null });
   return Ud(() => {
-    o = h(new URL(`${i}/upload_progress?upload_id=${r}`)), o.onmessage = async function(d) {
-      const m = JSON.parse(d.data);
-      a || n(1, a = !0), m.msg === "done" ? (o.close(), f("done")) : (n(6, s = m), _(m.orig_name, m.chunk_size));
-    };
+    if (r) {
+        o = h(new URL(`${i}/upload_progress?upload_id=${r}`));
+
+        setTimeout(() => {
+             a || n(1, a = !0);
+             f("done");
+        }, 100);
+    }
   }), t.$$set = (d) => {
     "upload_id" in d && n(3, r = d.upload_id), "root" in d && n(4, i = d.root), "files" in d && n(5, l = d.files);
   }, t.$$.update = () => {
